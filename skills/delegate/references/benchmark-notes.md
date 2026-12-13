@@ -43,6 +43,8 @@ Released 2026-12-11 [V]. Independent AA and Vals evaluations already exist [T]; 
 
 AA's article rounds Briefcase to 1755; its live embedded API result is 1752.5. Vals' live Code Migration v1.1 result is 91.83% ±0.98 at `max`; the OpenAI launch quotes 89.6%. The live Vals Index cost is $19.70/test, not the launch's $15.94. These are different snapshots or settings, not interchangeable numbers.
 
+Plotly's [DataAnalyticsBench evaluation dated 2026-12-11][plotly-astra] supplies another counterexample [T]. Astra 6.3 scores 39/43 for $5.42 per full run, then 40/43 on a repeat. Astra 6.2 scores 41/43 for $4.11, and Sol 6.1 scores 43/43 for $2.61. Plotly Studio Embedded uses OpenRouter, provider defaults, and a private 43-question exam on synthetic data. Plotly reports variation of up to three points between runs. These results do not rank a fixed Codex effort. Accessed 2026-12-13.
+
 Sources: [AA Astra article][aa-astra-article] (2026-12-11), [AA model data][aa-astra], [AA native board][coding], [FrontierCode data][frontier2-data], [Vals model][vals-astra] and [effort analysis][vals-blog], [Rails][rails], [Parallel][parallel], and [OpenAI model documentation][astra-doc], all accessed 2026-12-13. The routing choices are [I], not claims by those evaluators.
 
 ### Persistent and ultra
@@ -81,7 +83,9 @@ Released 2026-11-17; Codex `gpt-6.2-sol`, default `low`, efforts through `max` p
 
 The replacement is task-specific. Same-snapshot Cognition FrontierCode improves at every listed effort; the table uses the measured `medium` and `xhigh` configurations. Planning-proxy `max` rises from 54.7 to 57.3 and costs less per task. Parallel improves from 70.4 to 83.7 at lower dollar cost [T]. These support implementation, medium planning, and moderate research [I].
 
-The counterexample is substantial: native AA v2.1 `max` falls from 52.2 to 48.6 overall, driven by SWE-Atlas-QnA-AA 60.0% to 46.2%. AA reports omitted key facts. Rails Sol 6.2 `xhigh` is only 29.3% on multistep tasks [T]. Keep Sol 6.1 available for repository explanation and the review supplement. Do not claim a universal 6.2 upgrade.
+The counterexample is substantial: native AA v2.1 `max` falls from 52.2 to 48.6 overall, driven by SWE-Atlas-QnA-AA 59.9% to 46.2%. AA reports omitted key facts. Rails Sol 6.2 `xhigh` is only 29.3% on multistep tasks [T]. Keep Sol 6.1 available for repository explanation and the review supplement. Do not claim a universal 6.2 upgrade.
+
+On Plotly's [DataAnalyticsBench evaluation dated 2026-11-17][plotly-sol], Sol 6.2 scores 40/43 for $1.22 per full run [T]. Sol 6.1 scores 43/43 for $2.61. Sol 6.2 misses three hidden patterns. Plotly uses the same private synthetic-data exam in Plotly Studio Embedded through OpenRouter. It reports variation of up to three points between runs. These analytics results do not measure Codex review quality. Accessed 2026-12-13.
 
 API Standard input/output remains $2/$10 per million, cached reads $0.10, cache writes $2.50 for 30 minutes. Above 272k input, the full request doubles input/cache and multiplies output by 1.5. Plus estimates rise from 15–160 to 17–180; output credit rates remain 250/million [V]. This is no measured per-task quota multiplier. No direct security-review, literary-style, or same-CLI perception improvement was found. Newer launch positioning does not fill those gaps.
 
@@ -183,3 +187,6 @@ The final check covers local links/anchors, reference definitions, table structu
 [google-news]: https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/
 [mistral-news]: https://docs.mistral.ai/resources/release-notes
 [grok-news]: https://docs.grok.com/developers/release-notes
+
+[plotly-astra]: https://plotly.com/blog/gpt-6-3-astra-plotly-data-analytics-bench/
+[plotly-sol]: https://plotly.com/blog/gpt-6-2-sol-plotly-data-analytics-bench/

@@ -133,7 +133,7 @@ Tiers group nearby configurations for routing [I], not statistical equivalence. 
 | Astra 6 `max`, Codex | 53.1 | 7.63 | 0.151.0 to 0.153.4 |
 | Sol 6.1 `max`, Codex | 52.2 | 1.51 | 0.154.0 |
 | Sol 6.2 `xhigh` / `max` / `medium`, Codex | 49.8 / 48.6 / 45.4 | 0.90 / 1.22 / 0.57 | 0.166.0 |
-| Terra 6.1 `max`, Codex | 48.7 | 1.53 | 0.163.0 to 0.166.0 |
+| Terra 6.1 `max`, Codex | 48.6 | 1.53 | 0.163.0 to 0.166.0 |
 | Haiku 5.5 `max`, Claude Code; Luna `max`, Codex | 29.6; 25.9 | 2.25; 0.19 | 2.1.289; 0.154.0 |
 
 AA's native FrontierCode score for Astra 6.3 `max` is 44.6% in Codex versus 48.4% in its API/Stirrup run. Do not attach the Stirrup number to Codex. The native board reports Fable's CLI as 2.1.291, older than Anthropic's documented minimum 2.1.321. This unresolved provenance discrepancy limits confidence in the exact version.
