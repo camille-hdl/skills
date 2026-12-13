@@ -13,7 +13,7 @@ Reference files, read when a step calls for them:
 
 - [`references/table.md`](references/table.md): recommended models by kind of task, complexity, and impact; performance grids; cost by subscription; sources, evidence levels, and gaps. Dated.
 - [`references/harness.md`](references/harness.md): inventory, launch form of each CLI, verified pitfalls, confidentiality.
-- [`references/benchmark-notes.md`](references/benchmark-notes.md): discovery decisions, recommendation changes, and Fable/Opus comparison. Read when updating the table or assessing that comparison.
+- [`references/benchmark-notes.md`](references/benchmark-notes.md): discovery decisions, recommendation changes, and Astra 6.3, Sol 6.2, and Fable/Opus comparisons. Read when updating the table or assessing those choices.
 
 To ask the user something, write the question in your reply and wait.
 
@@ -80,6 +80,8 @@ For the task, then for the review if step 5 requires it:
 3. otherwise, the neighboring level, and you tell the user.
 
 A model marked unranked or absent from the table has no task rank: place the exact model/effort/harness from a dated applicable benchmark, with its evidence level, or ask the user. A catalog listing alone confirms neither access nor performance. Do not transfer an older version's score without marking that transfer [I].
+
+Keep execution mode separate from fixed effort and speed. `persistent` manages repeated work over time; `ultra` can delegate automatically. Neither is an automatic escalation above `max`. Before selecting either, establish the duration, budget, stop criteria, permissions, and authorization for subagents. A request to update recommendations authorizes neither mode nor an inference probe.
 
 Done when each agent has an installed harness and a listed/documented model and effort, access is confirmed under the rule in `references/harness.md` before the full brief is sent, and each substitution is noted with its reason.
 

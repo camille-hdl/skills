@@ -1,202 +1,192 @@
 ---
-date: 2026-11-10
+date: 2026-12-13
 ---
 
 # Benchmark update notes
 
-Update cutoff and source access: 2026-11-10. Evidence levels and current routing are defined in [table.md](table.md). This update used published results, local version/help commands, and model listings. It launched no agent, inference request, benchmark, or installation.
+Cutoff and access date: 2026-12-13. This update follows [Updating](table.md#updating) using published results and local version, help, and catalog commands. It ran no inference request, agent, benchmark, or installation. Evidence levels and routing live in [table.md](table.md). The [2026-11-10 snapshot](benchmark-history-20261110.md) preserves earlier discoveries, figures, and the Fable 5.1 history.
 
 ## Recommendation changes
 
-Compared with the table dated 2026-10-16:
-
-| Cell or rule | Change | Reason and limit |
+| Cell or rule | Decision since 2026-11-10 | Evidence and limit |
 | --- | --- | --- |
-| Unplanned or high-impact code | Opus 5.5 `high` becomes Fable 5.2 `high`, with Opus `xhigh` when Fable is excluded. Fable `xhigh` is recorded as a candidate. | [T] FrontierCode 2.0 in Claude Code: Fable `high` 45.3%/$8.40 versus Opus `high` 34.5%/$2.42 and `max` 45.5%/$12.82; AA's Stirrup run gives 49.1% versus 35.9%. Fable `xhigh` leads Cognition's run (49.1%) but trails Fable `high` in AA's, so it stays a candidate [I]. |
-| Long autonomous code | Opus `medium` becomes Opus `xhigh`; Fable 5.2 `high` is a candidate. | [T] The 2026-10-16 cell kept `medium` because FrontierCode 1.1 and Rails disagreed on effort. FrontierCode 2.0 (43.4% versus 30.1%) now agrees with Rails Stage 3 (65.3% versus 56.1%). Fable `high` leads Opus `xhigh` by 1.9 points without uncertainty, at 1.6 times the cost, with no long-horizon independent test. |
-| Complex planning | Opus `xhigh` becomes Fable 5.2 `high`, with Opus `xhigh` when Fable is excluded. | [T] AA Index v5.0.1: Fable `high` 61.8/$9.08 versus Opus `xhigh` 57.4/$6.05 and `max` 59.1/$10.04. Proxy only [I]. |
-| Medium planning | Opus `medium` (Sol `max` candidate) becomes Sol `max` on a ChatGPT plan, Fable 5.2 `medium` on a Claude plan that includes Fable, otherwise Opus `high`. | [T] Index v5.0.1: Fable `medium` 56.4/$3.80, Sol `max` 54.6/$1.27, Opus `high` 51.8/$3.46, Opus `medium` 48.2/$2.45. The one-point v4.3.2 gap that kept Opus `medium` is now 6 to 8 points. This follows from the index revision, not only from Fable 5.2. |
-| High-stakes web research | Keep Opus `high`; add Fable 5.2 `medium` as a vendor-measured candidate. | [V] No independent search result for Fable 5.2. Anthropic's WANDR run gives 82.1% versus Opus 72.3%. Parallel, updated 2026-10-31, still has Opus first and no Fable 5.2 row. |
-| Routine code review | Keep Opus `high` for authors up to its tier; use Fable 5.2 `high` or Opus `max` above it. | [I] Review transfers the coding grid. On FrontierCode 2.0 several authors now sit above Opus `high` (34.5%): Fable 5.2 `high`, Opus `xhigh`/`max`, Sonnet `max`, Sol `max`. |
-| Security-sensitive review | Fable 5.1 candidate becomes an unvalidated Fable 5.2 candidate, with a safeguard caveat. | [V] Dam Secure measured only Fable 5.1. Anthropic says Fable's safeguards block most cybersecurity tasks and route them to Opus 4.8, with about 60% fewer cybersecurity blocks than Fable 5.1. |
-| Code cells' FrontierCode figures | FrontierCode 1.1 figures replaced by FrontierCode 2.0. | [T] Cognition replaced 1.1 with 2.0 on 2026-10-27. The order in the mechanical and ready-plan cells is unchanged. |
-| Planning proxy grid | Rebuilt on AA Intelligence Index v5.0.1. | [T] v5 replaced v4.3.2 on 2026-10-27; values are not comparable across versions. Grok 4.7 `xhigh` drops to the scoped tier (35.5). |
-| Code grid | Adds a FrontierCode 2.0 table, keeps the native AA v1.5 grid as a dated snapshot, and lists v2.0 values. | [T] AA's native board moved to Coding Agent Index v2.0 with fewer configurations and no Fable 5.2 entry. |
-| Catalog | Fable 5.1 row becomes Fable 5.2; GPT-5.6 Terra row becomes GPT-6.1 Terra, candidate. | Local catalogs, 2026-11-10. |
-| Cost section | Fable 5.2 prices; Fable cap and plan coverage reread; Ultra noted. | [V] Anthropic pricing, Fable plan page, and Max plan page, read 2026-11-10. |
-| Professional documents and prose fallback | Figures move to AA-Briefcase v1.1; order kept. | [T] Sonnet `max` 1816 now leads Opus `max` 1801: a 15-point gap without uncertainty, so the previous order stays. Fable 5.2 (1785) does not enter. |
+| Complex planning | Add Astra 6.3 `high` for a preferred ChatGPT pool; retain Fable 5.2 `high` for Claude and Opus `xhigh` when Fable is excluded. | [T] AA v5.0.2 Astra 61.1/$1.95 and Fable 61.9/$9.08 are the same proxy tier [I]. No direct plan test. The gap does not name a winner; the pool selects. |
+| Astra exclusion | Withdraw "Astra has no recommended cell." | [V] Plus estimates for 6.3 are 18–150 messages/five hours, versus 6.2 6–50, Astra 6 5–45, and Sol 6.2 17–180. The old blanket quota argument does not apply. This is not a measured per-task saving. |
+| Ready-plan code, medium impact | Replace Sol 6.1 with 6.2 at `medium`, `xhigh` for harder tasks. | [T] Cognition's same-snapshot FrontierCode 38.3% versus 30.3% at `medium`, 39.8% versus 33.0% at `xhigh`. The regression in repository Q&A limits this to implementation [I]. |
+| Medium planning | Replace the ChatGPT choice Sol 6.1 `max` with 6.2 `max`; Astra 6.3 `medium` stays a candidate. | [T] Current AA proxy 57.3/$1.01 versus 54.7/$1.46 for 6.1. Same tier, lower task cost; no proof of better plans [I]. Astra `medium` is 57.2/$1.01, with no measured reason to displace Sol. |
+| Moderate research | Replace Sol 6.1 with 6.2, effort still `high` [I]. | [T] Parallel 83.7/$111 versus 70.4/$130 per 1,000 tasks in the same snapshot. Exact effort and Codex-tool transfer remain unmeasured. |
+| High-stakes research | Keep Opus `high`; change Fable 5.2 from vendor-measured to independently measured candidate. | [T] Parallel now includes Fable 86.9/$2,063 versus Opus 86.7/$1,058. The 0.2-point gap without uncertainty does not replace Opus. Astra 6.3 is unranked here. |
+| Long autonomous code | Keep Opus `xhigh`; add Astra 6.3 `max` as a candidate; keep Fable `high` as a candidate. | [T] New Rails rows remove the previous Fable evidence gap, but at `medium` only. Fable's multistep 53.7% trails Opus `xhigh` 72.1%. No 6.3 row. Vals supports testable long builds, not a general unattended default [I]. |
+| Unplanned/high-impact code | Keep Fable `high`, Opus `xhigh` fallback; add Astra 6.3 `max` candidate. | [T] Native FrontierCode and AA still favor Claude configurations overall. Vals favors Astra on some testable builds and migrations but strongly disfavors it on screenshot-based bugs. |
+| Review | Keep the primary review rule and explicit Sol 6.1 `xhigh` supplement; add Astra 6.3 `high` as an alternative candidate. | [I] Coding transfer, not direct review evidence. Sol 6.2's missing-fact regression argues against replacing every 6.1 review. Opus `high` cannot review authors above its measured tier alone. |
+| Documents, prose, computer use | Keep document/prose defaults. Add Astra `max` as a workbook candidate; no new general computer-use row. | [T] Vals and AA disagree by task. No same-version independent audio/video comparison. Office-work results use old models. |
+| Grids | Rebuild on AA v5.0.2, native Coding Agent Index v2.1, and current FrontierCode/Rails/Parallel snapshots. | New suites and regrades break continuity. Native Codex and API/Stirrup values stay separate. |
+| Prices and harnesses | Refresh API/cache/credit rates, Pro tiers, Claude Ultra, and Cursor/Grok Build plans. Document `persistent` separately from `ultra` and speed modes. | [V] Documentation read 2026-12-13. Cursor authentication and Vibe's log-write failure remain discovery gaps. |
 
-Unchanged: mechanical code, ready-plan code at low and medium impact, simple planning, low- and moderate-stakes web research, professional documents, the prose fallback, and Astra's absence from recommended cells.
+Mechanical code, low-impact ready-plan code, simple planning, low-stakes research, and the security-review supplement are unchanged. Table figures were refreshed where current data were available.
 
-Sources for changes: [Fable 5.2 launch][fable52-vendor], [Fable 5.2 documentation][fable52-doc], [FrontierCode 2.0 data][frontier2-data], [AA Opus/Fable 5.2 comparison][aa-pair52], [AA Index v5][aa-v5], [Vals][vals-fable], [Parallel][parallel], and the [Fable plan page][fable-plan]. All were read on 2026-11-10.
+## GPT-6.3 Astra versus the alternatives
 
-## Discovery decisions
+Released 2026-12-11 [V]. Independent AA and Vals evaluations already exist [T]; this is not a vendor-only candidate. The evidence supports a planning choice and several task-specific candidates. It does not support replacing every Claude or Sol configuration.
 
-Discovery covered [AA's dated article feed][feed] back to 2026-10-16, its [coding-agent board][coding], [Cognition's FrontierCode page][frontier2], [Vals' model list][vals-fable], [Parallel][parallel], the [OpenAI changelog][openai], the [Anthropic Fable 5.2 launch][fable52-vendor], the [Dam Secure blog][dam-blog], the [Rails blog][rails-blog], a search for independent Fable 5.2 evaluations, and local catalogs. Newly considered does not mean newly released: release dates are asserted only when a source states them.
-
-### New since 2026-10-16
-
-| Model or version | Status / local identifier | Disposition and reason |
+| Task | Same-version evidence and comparison | Disposition [I] |
 | --- | --- | --- |
-| Claude Fable 5.2, released 2026-11-09 | Claude Code `claude-fable-5-2` (alias `fable`), needs 2.1.321 or later; local 2.1.322. Cursor `claude-fable-5-2-low` through `-max`, all NO ZDR. API default `high`, Claude Code `medium` [V]. | Ranked: complex planning, unplanned or high-impact code, higher-tier review; candidate for long autonomous code and high-stakes research; unvalidated security-review candidate. See the [comparison](#fable-52-versus-opus-55). Inference access unverified. |
-| Claude Mythos 5.2 | Verification programs only. | Ignored: not selectable here. |
-| GPT-6.1 Terra, released 2026-10-26 | Codex `gpt-6.1-terra`, default `low`; Cursor lists only GPT-5.6 Terra. | Candidate, unranked. Index v5 `max` 51.3/$0.96; native Codex v2.0 `xhigh` 48.2/$0.69 and `medium` 42.0/$0.39, versus Luna `max` 31.2/$0.16 and Sol `max` 54.1/$1.50; Parallel 69.7 [T, [AA][aa-terra]]. Not on FrontierCode 2.0. Its Codex credit rate was not checked. Evaluate against Luna for low-impact code at the next full update. |
-| Gemini 4 Carbon, announced 2026-10-28 | Selected-user rollout; absent from Cursor; Antigravity CLI absent. | Unranked locally: Index v5 `high` 60.0/$7.76, Antigravity CLI 1.4.3 native 59.4/$7.74, FrontierCode 2.0 `medium` 40.0% in devin-cli [T, [AA][aa-carbon]]. |
-| Kimi K3.1 Pro, 2026-10-23 | Absent locally (Cursor lists Kimi K3 only); weights not yet released. | Ignored for routing: no installed path. Index v5 46.5, Parallel 74.2/$268, FrontierCode 2.0 `max` 19.6% in devin-cli [T, [AA][aa-kimi]]. |
-| Muse Ember, 2026-11-09 | Absent locally; `muse` absent. | Ignored: no installed path. Index v5 `max` 36.0/$0.14; native Muse Code 45.9 [T, [AA][aa-ember]]. |
-| Inkling 2 Small, 2026-11-05 | Tinker platform only; weights planned. | Ignored: no installed path. Index v5 31; FrontierCode 2.0 `max` 22.6% [T, [AA][aa-inkling]]. |
-| GitHub Copilot Fusion, 2026-10-28 | Router in GitHub Copilot CLI; `copilot` absent. | Unranked locally: native v2.0 59.9/$5.59 [T, [AA][aa-fusion]]. A router is not a solo-model result. |
-| Mistral Large 4, Vals release date 2026-10-29 | `vibe` 2.14.1 found (Mistral Vibe); AA evaluated 3.0.0-v14. | Ignored for routing: native v2.0 35.4/$0.78, FrontierCode 2.0 `high` 19.7% [T]. Help exposes no model catalog. |
-| DeepSeek V4.1 Flash 1017; GLM-5.3; Muse Spark Open; Beam 1.0; SWE-2 Flash; Nanbeige4.3 | Absent locally. | Ignored: no installed path; below recommended configurations where measured. |
-| GPT-6 Rosalind, 2026-10-30 | OpenAI trusted-access biology model. | Ignored: not selectable here. |
-| AA Index v5 and Coding Agent Index v2.0; FrontierCode 2.0; AA Decision Index v2 | Methodology revisions, 2026-10-27 and after. | The first three rebuild the grids. Decision Index v2 is ignored as planning evidence, as v1 was. |
+| Code | Cognition FrontierCode 2.0 in Codex: 6.3 `max` 44.1%/$4.56, Astra 6.2 44.2%/$5.97, Astra 6 44.0%/$6.68, Sol 6.2 43.8%/$1.29, Sol 6.1 39.7%/$1.03. Claude Code Fable `high` 46.2%/$8.40, Opus `xhigh` 44.7%/$5.18, Opus `max` 47.3%/$12.82 [T]. | Candidate at `max` for difficult code. No convincing native mergeability improvement over 6.2 at `max`; Sol remains much cheaper. At `medium`, 6.3 (35.3%) trails 6.2 Astra (42.2%) and Sol 6.2 (38.3%). |
+| Native coding agent | AA v2.1: 6.3 `max` 55.3/$6.20, Astra 6.2 53.5/$5.12, Astra 6 53.1/$7.63, Sol 6.1 52.2/$1.51, Sol 6.2 48.6/$1.22; Fable `high` 58.2/$7.51, Opus `max` 58.2/$12.61 [T]. | Improvement over earlier Astras on this composite; still below the best installed Claude combinations. The article rounds the Codex improvement to two points. |
+| Long autonomous work | Vals Vibe Code Bench v1.1.1: 6.3 `max` 85.2% test pass rate, Fable `high` 83.5%, Opus `max` 78.5%. Vals finds `max` helps long builds. Rails has no 6.3 row, and its multistep stage favors Opus over 6.2 Astra/Sol and Fable `medium` [T]. | Candidate for work with executable checks. The Vals gaps lack a direct unattended-horizon guarantee. Keep Opus `xhigh` as the general default. |
+| Planning | AA v5.0.2: 6.3 `high` 61.1/$1.95, `max` 64.0/$6.13; Astra 6.2 `max` 62.2/$4.00, Astra 6 `max` 56.9/$7.09, Sol 6.1 `max` 54.7/$1.46, Sol 6.2 `max` 57.3/$1.01; Fable `high` 61.9/$9.08, `max` 64.8/$26.54; Opus `max` 59.1/$10.04 [T]. | Recommend `high` for complex planning on the ChatGPT pool. Proxy only. `max` adds 2.9 points at over three times `high`'s task cost, so it is not the routine effort. |
+| Web research | Parallel's 2026-12-09 snapshot predates 6.3. It measures Astra 6.2 84.5, Astra 6 70.8, Sol 6.2 83.7, Sol 6.1 70.4, Fable 86.9, and Opus 86.7 [T]. AA reports a higher 6.3 Omniscience hallucination rate than 6.2 Astra/Fable, 64% versus 59% [T]. | No 6.3 research rank. The hallucination rate is measured on that factual QA test, not a percentage of every answer. Do not copy 6.2's search score. |
+| General/security review | No direct 6.3 PR-review or secure-code-generation result. Dam's Astra 6 recall and Endor's old-model figures are separate evidence. | `high` is a cross-vendor review candidate by coding transfer only. No replacement for the measured security supplement or equal-tier primary review. |
+| Documents | AA-Briefcase v1.1 `max`: Astra 6.3 1753, Opus 1790, Fable 1776, Sonnet 1805. Vals EMB financial workbook: Astra 78.2%, Fable `high` 77.4%, Opus `max` 75.8% [T]. | Candidate for testable workbooks. Conflicting task results keep Opus as the general document default. No direct prose/reformulation rank. |
+| Computer use | API supports computer use [V]. AA AutomationBench-AA 6.3 `max` is 76.2%, a one-point rounded regression from Astra 6.2 [T]. AA's December 8 office study uses Astra 6 and Sol 6.1, not 6.3 or Sol 6.2. | No general computer-use recommendation. Support, a saturated office benchmark, and autonomous reliability are different facts. |
+| Vision, audio, video | Vals screenshot-based SWE-bench Multimodal: Astra 6.3 `max` 43.1%, Opus `max` 70.2%, Fable `high` 62.3% [T]. Native audio and the `video_read` tool are new documented capabilities [V]. | No default for screenshot debugging. Consider 6.3 for direct audio/video tasks only as a documented capability; no independent head-to-head perception measurement was found for this version. Sol 6.2 accepts images, not native audio/video [V]. |
 
-### Considered on 2026-10-16, new since 2026-10-01
+AA's article rounds Briefcase to 1755; its live embedded API result is 1752.5. Vals' live Code Migration v1.1 result is 91.83% ±0.98 at `max`; the OpenAI launch quotes 89.6%. The live Vals Index cost is $19.70/test, not the launch's $15.94. These are different snapshots or settings, not interchangeable numbers.
 
-| Model or version | Status / local identifier | Disposition and reason |
-| --- | --- | --- |
-| Claude Haiku 5.5, released October 7 | Claude Code `claude-haiku-5-5` by exact ID (help aliases omit it); Cursor `claude-haiku-5-5-thinking-<effort>` and No Thinking `claude-haiku-5-5-<effort>`, `low` through `max`, no NO ZDR flag. API default `medium` [V]. | Ranked: scoped coding tier at `xhigh` (native AA 41.4/$0.61, Claude Code 2.1.289), scoped planning proxy (Index 43 at `max`), scoped search (Parallel 62.9). Claude pool alternative for mechanical code, low-impact ready-plan code, and low-stakes search [I]. Not ranked for review or professional documents (Briefcase 1578 versus Sonnet 1811). Cursor variants unmeasured. Inference access unverified. |
-| Gemini 4 Argon, released to developers October 13 | Cursor `gemini-4-argon-low`, `-medium`, `-high`; previously a [selected-user preview][argon] absent locally. Antigravity CLI absent. | Unranked for Cursor routing. Its measurements belong to other harnesses: Antigravity CLI 1.2.10 native 63.8/$5.84 at `high`, FrontierCode chisel 47.55% at `medium`, Parallel 72.2/$270 [T]. Cursor pool and retention for Argon are undocumented here. |
-| Muse Wonder 1.0 / Muse Wonder Full, AA article October 12 | Cursor `muse-wonder-1.0-<effort>`, `minimal` through `max`, labeled 300K context. Full is Muse Code only. `muse` absent. | Unranked for Cursor. Native Muse Code 1.4.5: Wonder `max` 63.5/$8.05, Full `max` 68.0 with no per-token price [T]. Index 52 for Wonder, 56 for Full; Parallel Wonder 71.3/$709 [T]. Neither harness nor 1M context transfers to the Cursor ID. |
-| Mistral Large 4, research preview October 6 | Absent locally; open weights planned for end of October. | Ignored for routing: preview, no installed path, Index 38 at $1.13/task, FrontierCode chisel 39.43% at `high` [T]. |
-| Nemotron 3.5 Super VL / Bolt, October 15 | Absent locally; pre-release endpoint. | Ignored: Index 26/21 [T], no coding-agent result, no installed path. |
-| GPT-6 Sol (Daybreak Blue) | AA Cyber Index, October 8; OpenAI Daybreak program only. | Ignored: trusted-access model, not selectable here; cyber-defense tasks are not PR review. |
-| GPT-Live 1; `chat-latest` snapshot | OpenAI changelog, October 7 and 15. | Ignored: realtime/chat products, not coding or research agents in the installed CLIs. |
-| AA Decision Index v1.0 and decision models, October 13 | Haiku `low` 61, Luna `low` 55 [T]; Jev, GLiDE, and others are API decision models. | Ignored as planning evidence: fixed-option choice, not choosing a repository approach. Haiku's lead supports its classification/routing positioning, nothing more [I]. |
-| GPT-5.6 Terra, now measured on FrontierCode | Codex `gpt-5.6-terra`; Cursor variants unchanged. | Still no recommended cell: `max` 41.31%/$1.87 trails Luna `max` 42.42%/$0.10 [T]. |
+Plotly's [DataAnalyticsBench evaluation dated 2026-12-11][plotly-astra] supplies another counterexample [T]. Astra 6.3 scores 39/43 for $5.42 per full run, then 40/43 on a repeat. Astra 6.2 scores 41/43 for $4.11, and Sol 6.1 scores 43/43 for $2.61. Plotly Studio Embedded uses OpenRouter, provider defaults, and a private 43-question exam on synthetic data. Plotly reports variation of up to three points between runs. These results do not rank a fixed Codex effort. Accessed 2026-12-13.
 
-### Retained from 2026-10-01
+Sources: [AA Astra article][aa-astra-article] (2026-12-11), [AA model data][aa-astra], [AA native board][coding], [FrontierCode data][frontier2-data], [Vals model][vals-astra] and [effort analysis][vals-blog], [Rails][rails], [Parallel][parallel], and [OpenAI model documentation][astra-doc], all accessed 2026-12-13. The routing choices are [I], not claims by those evaluators.
 
-| Model or version | Status / local identifier | Disposition and reason |
-| --- | --- | --- |
-| GPT-6.1 Sol; Claude Sonnet 5.5 | Codex `gpt-6.1-sol`; Claude `claude-sonnet-5-5`, Cursor `claude-sonnet-5-5-<effort>`. | Ranked as in the table. Sonnet now has a same-version Parallel score; AA's announced Sonnet reruns had no update note on October 16. |
-| Solar Mini 4 | Absent locally. | Ignored: no installed path; [AA Index 24][solar] [T]. |
-| Claude Fable 5.1 | Claude `claude-fable-5-1`; Cursor variants all marked NO ZDR; still listed on 2026-11-10. | Replaced by Fable 5.2 in every cell on 2026-11-10; its measurements stay attributed to it. |
-| Gemini 3.8/3.7/3.6 Flash and 3.1 Pro | Cursor `gemini-3.8-flash-<effort>` and others. | Unranked for Cursor: results come from Antigravity SDK or chisel, not Cursor. |
-| Muse Spark 1.3 | Cursor `muse-spark-1.3-<effort>`. | Unranked for Cursor; native Muse Code `max` 54.3/$3.98 does not transfer. Superseded in Meta's line by Muse Wonder. |
-| Kimi K3 / K2.7 Code; GLM 5.2 / 5.3 | Cursor `kimi-k3-<effort>`, `kimi-k2.7-code`, `glm-5.2-high`/`max`. | Unranked: native Kimi Code and OpenCode/chisel results do not transfer to Cursor or to GLM 5.2. |
-| DeepSeek V4.1 Flash; GLM 5.3 Flash; DeepSeek V4 Pro/Flash; Mistral 3.5 Medium; Nemotron 3 Ultra; SWE-2 | No local model listing. | Ignored for default routing: no installed path. DeepSeek V4.1 Flash's 63.75%/$0.42 Dam Secure recall remains specialist evidence [T]. |
-| Composer 2.5 | Cursor `composer-2.5`, `composer-2.5-fast`. | Unranked. FrontierCode via Cursor CLI is 25.64% [T], below every recommended configuration. |
-| Older GPT, Claude, Grok, and Gemini versions | Still selectable, including Sol 6, GPT-5.6 Sol/Luna, GPT-5.5/5.4/5.3 Codex, Claude 4.x/5.0, Grok 4.5/4.6, Gemini 3/3.5. | Ignored for default routing. Preserve historical scores. |
-| `gpt-reserve`, `codex-auto-review` | Hidden Codex catalog entries. | Ignored: internal identifiers. |
-| Mythos 5.1; Pareto 26.9/26.10 | Restricted equivalent; Parallel's own product. | Ignored: no installed route; vendor result [V]. |
-| AA-AgentPerf / AgentPerf-Local | Hardware speed articles, latest October 15. | Ignored: speed testing, not model quality. |
+### Persistent and ultra
 
-Preview and new-model sources: [AA Haiku][haiku-aa], [Haiku documentation][haiku-doc], [Muse Wonder][muse-wonder], [Mistral Large 4][mistral], [Nemotron 3.5][nemotron], [Cyber Index trusted access][cyber], [Decision Index][decision], and [Gemini Argon GA][argon-ga]. Catalog observations are local, not an account-access test.
+`persistent` is time-managed work across attempts and tool calls, not the next fixed effort above `max`. The local Codex 0.177.4 catalog lists it only for `gpt-6.3-astra`. `ultra` is described there as maximum reasoning with automatic task delegation. It appears on other Astra/Sol/Terra versions too. Neither name is the Ultrafast speed tier.
 
-### Harness inventory
+In the Responses API beta, persistent replaces `reasoning.effort`. It requires `reasoning.experimental.persistent.deadline: "24h"` and the hosted `clock` tool [V]. Queue time and tool waits count. A step already running can finish after the deadline. Steering does not extend it; a new turn or an explicit configuration update can renew it. API parameters are not a tested `codex exec` recipe. The interactive guide now says `/persistent` and `/goal` both enable Persistent mode on supported models [V]. [harness.md](harness.md#codex) separates these documented commands from the listed CLI selector.
 
-| Harness or executable | Local observation on 2026-11-10 | Disposition |
-| --- | --- | --- |
-| Codex | `codex-cli 0.167.0`; `debug models` succeeds; ten slugs, adding `gpt-6.1-terra`. | Retain. AA Sol/Luna runs used 0.154.0; Terra 6.1 used 0.163.0. |
-| Claude Code | 2.1.322; `--help` exposes aliases `fable`, `opus`, `sonnet`, full model names, and `--effort` `low` through `max`. | Retain. No non-interactive model-list command. Fable 5.2 needs 2.1.321 or later [V]. |
-| Cursor | 2026.09.28-64d2043, unchanged; `cursor-agent` and `agent` resolve to the same executable. | Retain one harness. The server-side list gained Fable 5.2 variants without a CLI update. |
-| Herdr | Found; `HERDR_ENV=1`. | Retain as an orchestration tool. No pane or session created. |
-| Mistral Vibe | `vibe` 2.14.1, a uv tool, found for the first time because earlier inventories did not search for it. `-p` runs non-interactively; help lists no model catalog. | Unranked locally; no recommended model runs in it. |
-| Antigravity CLI, Muse Code, Devin Fusion, Grok Build, Kimi Code, OpenCode, GitHub Copilot CLI | `agy`, `antigravity`, `gemini`, `muse`, `devin`, `fusion`, `grok`, `kimi`, `opencode`, `copilot` absent. | Unranked locally. |
-| Other known CLIs | `aider`, `goose`, `amp`, `droid`, `pi`, `qwen` absent. | No local ranking or launch form assumed; recheck at the next update. |
+AA's first persistent run scores 63.0 on Intelligence Index v5.0.2 for $18.53/task versus `max` 64.0/$6.13 [T]. Its evaluation deadlines were often shorter than 24 hours. In the native Codex FrontierCode-AA comparison described by AA, persistent rises to about 48% from `max` about 45%. In the API/Stirrup run, the same mode is 48.1% versus `max` 48.4%. Terminal-Bench-Science regresses from 82.9% to 79.0% [T]. OpenAI's gains on internal research mathematics and KernelGen remain vendor evaluations [V]. None measures routine subscription draw.
 
-Executable names are search candidates, not inferred installation instructions. Missing `command -v` results establish absence from this PATH only. The tested-command history and current help checks are separate in [harness.md](harness.md).
+Disposition: persistent is a candidate for bounded, verifiable tasks where repeated attempts have value [I]. It is not a default and has no independent 24-hour reliability result here. Before selecting it, establish a duration limit, a budget, completion checks, permitted tools, recovery behavior, and whether subagents are authorized. Automatic delegation is explicit in `ultra`; persistent does not itself document a promise to disable available subagents. If delegation is forbidden, restrict those tools independently. Longer work can repeat side effects or consume allowance after useful progress has stopped. Retain normal permission boundaries and an independent review [I].
+
+Sources: [persistent API guide][persistent], [Codex model guide][codex-models], [long-running work][long-work], local catalog, and [AA's independent evaluation][aa-astra-article], read 2026-12-13. No local `persistent` or `ultra` invocation was run.
+
+### Price and real plan consumption
+
+Astra 6.3 API Standard is $8 input/$40 output per million tokens, with $0.40 cached reads. Short-context cache writes cost $10 for 30 minutes or $20 for 12 hours. Above 272,000 input tokens, the full request uses $16/$60 input/output and $0.80 cached reads. Fast doubles rates; no Ultrafast is supported [V]. Reasoning tokens, repeated contexts, cache writes, and tool charges affect actual task cost. AA's task costs are measurements, not token-price ratios.
+
+On Plus, the published estimate rises from Astra 6.2's 6–50 to 6.3's 18–150 local messages per five hours. Pro currently has no five-hour limit, but has weekly/model allowances. Pro 100/200/500 and December's allowance changes are described in [table.md](table.md#cost-the-subscription-decides-the-order). Exact weekly task counts are unpublished. The 3× launch increase is an allowance change, not a claim that identical work consumes one-third the tokens [V/I].
+
+Purchased-credit rates for Astra 6.3 and 6.2 are identical, 200/10/1,000 credits per million input/cache/output tokens, four times Sol 6.2's rates [V]. Included-usage estimates nevertheless overlap Sol's. This shows why neither API prices nor purchased-credit rates recover the included allowance formula. No controlled Plus/Pro quota experiment was run. Anecdotal usage percentages cannot establish a portable per-task rate [I].
+
+Sources: [model specification][astra-doc], [pricing][codex-price], and [Pro tiers][pro-tiers], read 2026-12-13. The old exclusion of Astra is removed because both measured capability and published allowance changed, not because an exact subscription saving has been measured.
+
+### Safeguards and retention
+
+OpenAI classifies Astra 6.3 at Critical cybersecurity capability and High biological/chemical and AI-self-improvement capability, with stricter default cyber restrictions [V]. Its system card describes asynchronous monitoring that can pause or end conversations. An action can occur before a monitor intervenes. It also reports more persistence when permission should be requested and some prompt-injection regressions [V]. These are reasons to bound autonomous permissions, not PR-review accuracy measurements [I]. The catalog exposes standard cyber access and says Daybreak is unavailable for this model; listing Astra is not trusted-access authorization.
+
+The system card says monitoring preserves ZDR commitments. That is not a ZDR guarantee for a personal subscription or every tool. API abuse logs normally retain content for up to 30 days, subject to exceptions. ZDR needs an approved organization/project configuration. Responses state, background execution, caches, uploaded files, and remote MCP tools each have separate storage rules [V]. Personal Plus/Pro Codex follows the account's ChatGPT training preference; training opt-out does not mean zero retention. See [harness.md](harness.md#confidentiality) before confidential delegation.
+
+Sources: [Astra system card][astra-safety] (2026-12-11), [API data controls][openai-data], [personal data controls][personal-data], and local catalog, accessed 2026-12-13.
+
+## Sol 6.2 versus Sol 6.1
+
+Released 2026-11-17; Codex `gpt-6.2-sol`, default `low`, efforts through `max` plus `ultra`, no `persistent`. The API has a larger documented window than the local default, accepts image input, and supports multi-agent tools [V]. Pass explicit effort; availability of those tools is not authorization to delegate.
+
+The replacement is task-specific. Same-snapshot Cognition FrontierCode improves at every listed effort; the table uses the measured `medium` and `xhigh` configurations. Planning-proxy `max` rises from 54.7 to 57.3 and costs less per task. Parallel improves from 70.4 to 83.7 at lower dollar cost [T]. These support implementation, medium planning, and moderate research [I].
+
+The counterexample is substantial: native AA v2.1 `max` falls from 52.2 to 48.6 overall, driven by SWE-Atlas-QnA-AA 59.9% to 46.2%. AA reports omitted key facts. Rails Sol 6.2 `xhigh` is only 29.3% on multistep tasks [T]. Keep Sol 6.1 available for repository explanation and the review supplement. Do not claim a universal 6.2 upgrade.
+
+On Plotly's [DataAnalyticsBench evaluation dated 2026-11-17][plotly-sol], Sol 6.2 scores 40/43 for $1.22 per full run [T]. Sol 6.1 scores 43/43 for $2.61. Sol 6.2 misses three hidden patterns. Plotly uses the same private synthetic-data exam in Plotly Studio Embedded through OpenRouter. It reports variation of up to three points between runs. These analytics results do not measure Codex review quality. Accessed 2026-12-13.
+
+API Standard input/output remains $2/$10 per million, cached reads $0.10, cache writes $2.50 for 30 minutes. Above 272k input, the full request doubles input/cache and multiplies output by 1.5. Plus estimates rise from 15–160 to 17–180; output credit rates remain 250/million [V]. This is no measured per-task quota multiplier. No direct security-review, literary-style, or same-CLI perception improvement was found. Newer launch positioning does not fill those gaps.
+
+Sources: [AA November 17 analysis][aa-62-article], [Sol model page][aa-sol62], [native board][coding], [FrontierCode][frontier2-data], [Rails][rails], [Parallel][parallel], [API specification][sol-doc], and [Codex prices][codex-price], read 2026-12-13.
 
 ## Fable 5.2 versus Opus 5.5
 
-Reassessed on 2026-11-10, the day after Fable 5.2's release. Independent results favor Fable 5.2 at equal effort on mergeable code and on reasoning proxies. They do not favor it on terminal tasks, professional documents, multimodal SWE-bench, or cost per task. Opus stays the default where Fable's limits apply: plan cap, retention, and safeguard fallbacks [I].
+Reassessed on 2026-12-13. Keep Fable `high` for complex planning on the Claude pool and unplanned/high-impact code. Cognition's native FrontierCode favors Fable `high` 46.2%/$8.40 over Opus `high` 36.3%/$2.42, but Opus `max` reaches 47.3%/$12.82. AA API/Stirrup gives Fable `high` 49.1% versus Opus `max` 46.9%; native AA v2.1 nearly ties them at 58.2 [T]. Fable's `xhigh` costs much more for small or setup-dependent gains, so it remains a candidate [I].
 
-The 2026-10-16 notes set a symmetric threshold: comparable current evidence beyond small gaps, and no small gap without uncertainty treated as a winner. FrontierCode 2.0 gaps at equal effort are 5.7 to 19.5 points from `low` to `xhigh`, with a tie at `max`. Index v5 gaps are 4.8 to 10.0 points from `medium` to `max`. They exceed the 3.7- and 5-point Opus leads that kept Opus first over Fable 5.1. Neither source reports uncertainty, so differences between neighboring efforts are not used to choose an effort.
+The new evidence strengthens the limits. Rails Fable `medium` is close to Opus `xhigh` on combined tasks but trails it by 18.4 points on the multistep stage. Parallel now independently measures Fable, yet its 0.2-point lead over Opus costs almost twice as much. AA-Briefcase still favors Opus and Sonnet, while Vals screenshot debugging favors Opus over Fable. These counterexamples keep long autonomous work, high-stakes research, and general documents with Opus [I]. Fable `medium` results do not settle Fable `high` on Rails.
 
-For a future update to move Fable 5.2 out of its cells, require comparable current evidence that Opus matches it beyond uncertainty on mergeable code or reasoning proxies, at equal or lower cost. A user or project may still exclude Fable by preference; that choice belongs in their preference files, not here.
+Both models' AA runs include default fallbacks. Fable's cyber restrictions can route requests to Opus 4.8; the native board's reported CLI version has an unresolved discrepancy with Anthropic's required minimum. Neither Fable 5.1 security result transfers to 5.2. Fable 5.2's standard API input/output price remains twice Opus's, $8/$40 versus $4/$20; cache reads are $0.20 for both [V]. Its 50% weekly cap remains. Current docs distinguish Legacy ZDR from separately authorized retention arrangements; a missing Cursor flag proves nothing about those arrangements.
 
-| Task | Published comparison, Opus 5.5 versus Fable 5.2 | Verdict and limits |
+Sources: [FrontierCode][frontier2-data], [AA pair][aa-pair], [native board][coding], [Rails][rails], [Parallel][parallel], [Vals][vals-blog], [Fable docs][fable-doc], and [plan limits][fable-plan], read 2026-12-13. Historical comparisons and excluded writing reports remain in the [November notes](benchmark-history-20261110.md#fable-51-history).
+
+## Discovery decisions
+
+Discovery covers the period after 2026-11-10 through 2026-12-13, including same-day material missed by the previous cutoff. Sources include [AA articles][feed], [AA release catalog][releases], [Vals models][vals-astra], [OpenAI changelog][openai], [Anthropic model news][anthropic-news], [Google's November recap][google-news], [Mistral release notes][mistral-news], [SpaceXSI release notes][grok-news], current evaluator boards, and local discovery. An evaluator's release date may describe its endpoint snapshot rather than first availability. Conflicting dates are retained below.
+
+### Models and services
+
+IDs prefixed "AA" below identify evaluator records, not validated CLI selectors. For models without a catalog-confirmed local route, exact CLI IDs, efforts, and retention flags remain unknown. No inference access was tested in this update.
+
+| Discovery | Status / identifier | Disposition and reason |
 | --- | --- | --- |
-| Planning | AA Index v5.0.1: `max` 59.1 versus 64.6; `xhigh` 57.4 versus 62.2; `high` 51.8 versus 61.8; `medium` 48.2 versus 56.4. HLE-Diamond `max` 67.9% versus 80.2%; Terminal-Bench-Science 59.0% versus 73.3% [T, API with default fallback]. | Fable leads every reasoning proxy at equal effort. No direct repository-plan test. Fable `high` for complex planning [I]. |
-| General code | FrontierCode 2.0 in Claude Code: `low` 14.7% versus 34.2%, `medium` 30.1% versus 37.6%, `high` 34.5% versus 45.3%, `xhigh` 43.4% versus 49.1%, `max` 45.5% versus 45.6%. AA's Stirrup run: `max` 46.4% versus 48.8%, `high` 35.9% versus 49.1%. Terminal-Bench 4.0: AA `max` 59.6% each; Vals 65.15% each. Vals SWE-bench Multimodal 70.21% versus 62.29%; ProgramBench 18.50% versus 19.00% [T]. | Fable leads mergeability in two harnesses. Terminal tasks tie and multimodal SWE-bench favors Opus. No native AA board or Rails result exists for Fable 5.2. |
-| Secure-code generation | No Fable 5.2 result. | Endor's Fable 5.1 counterexample does not transfer. |
-| Security review | No independent Fable 5.2 result. Anthropic: safeguards block most cybersecurity tasks and route them to Opus 4.8, with about 60% fewer cybersecurity blocks than Fable 5.1; its CVE Rediscovery figures measure Mythos 5.2, not Fable [V]. | Unvalidated candidate; check the served model. |
-| Research | No independent result; Parallel lists Fable 5.1 only. Anthropic's WANDR run: 72.3% versus 82.1%, Fable `medium` matching Opus's best for about 40% of the cost [V]. | Vendor-measured candidate for high-stakes research. |
-| Professional outputs | AA-Briefcase v1.1 `max` 1801 versus 1785; GDPval-AA 1866 versus 1831 [T]. Anthropic's Briefcase rubric 61.2% versus 66.1% [V]. | Opus and Sonnet lead on Elo; Fable does not enter. |
-| Prose and reformulation | No reproducible direct comparison. | No verdict. |
+| GPT-6.3 Astra, December 11 | Released; local `gpt-6.3-astra`, visible; `medium` default, fixed efforts plus `ultra`/`persistent` | Ranked for complex planning on ChatGPT; candidates and exclusions above. |
+| GPT-6.2 Sol / Astra, November 17 | Released; visible `gpt-6.2-sol`, `gpt-6.2-astra`, default `low` | Sol ranked for named tasks only. Astra 6.2 has independent measurements but no default cell after 6.3; its cheaper `medium` mergeability is retained as a counterexample. |
+| Gemini 4 Hydrogen / Neon | Released November 12 / 18; AA `gemini-4-hydrogen`, `gemini-4-neon` | Unranked locally; Antigravity absent and Cursor unreadable. Neon leads Parallel and native AA; it is not ignored for performance. No Cursor transfer. |
+| Gemini 4 Carbon | Earlier selected-user rollout, November availability expansion [V]; AA still dates release October 28, Vals/Parallel November 10 | Unranked locally. Updated native FrontierCode results use Antigravity CLI, not the older devin-cli setup. |
+| Muse Ember 1.1, December 8 | Released; AA `muse-ember-1-1`; Muse Code absent | Unranked locally. AA and Parallel supply results; the provider also documents Grok Build availability, not an installed Cursor selector. |
+| GLM-5.4 | Released; Vals November 23, AA/provider endpoint December 2 | Unranked locally. ZCode/OpenCode absent; current Cursor selector unknown. Retain date discrepancy. |
+| Qwen4 Max; Qwen4 35B A3B | Released; vendor Max November 16, Vals November 15; AA 35B December 4, Parallel December 3 | Unranked locally. Qwen Code absent; no invented CLI ID. |
+| MiniMax-M4; Amazon Ergo / Ergo December 11 refresh | Released December 3 / December 1, refresh on Vals December 11 | Unranked locally; independent results, no catalog-confirmed installed route. |
+| Hy4 / Hy4 Flash; Inkling 2 Mini | Base Hy4 newly considered, dated November 4; Flash/Mini released November 16 / 20; AA `tencent-hy4-flash`, `inkling-2-mini` | Unranked locally; neither has a confirmed CLI route. Mini's search efficiency does not rank it in Codex. |
+| Solar Mini 4.5; Step 5; Ling 3.2 Flash / Air | AA dates December 8 / November 30 / December 5 / November 23 | Unranked locally; independent release records, no confirmed route. |
+| ERNIE 5.5 Flash Preview; Nex N3-Flash-Preview; JoyAI-VL-Preview | AA dates November 23 / December 11 / November 17; previews | Unranked; preview status and no local route prevent default routing. |
+| Beam 2.0 pre-RL checkpoint, December 11 | Evaluation checkpoint, not a released finished Beam 2.0 | Ignored for routing. Pre-RL results do not rank the eventual product. |
+| MAI Code 2 / 2.1 | AA November 17 / December 10; native board lists 2.1 in GitHub Copilot | Unranked locally; Copilot absent. Model and router results stay separate. |
+| Nanbeige4.3-3B; MiniCPM5-15B-A2.5B; Mi:dm K 3.0 Pro; JT-4.1 Flash 236B A21B | AA/evaluator dates December 9–10 / December 2–3 / November 29 / November 11 | Ignored for current routing: no confirmed local route; size/speed positioning does not establish a task rank. |
+| LingSante-3.1-flash | AA November 22, domain-specific release | Ignored: no local route or applicable coding/planning result. |
+| Decision products: Gemini Decision 1, Microsoft-Decision-1.1, Decider V1.3/Flash, d1.2/ultra, d1.3-ultra, Qwen Decision, Strands Decider v2, SubQ Snap 1.3 | Vals release list and AA feed, November–December | Ignored as planning evidence: fixed-option decisions are not repository planning. SubQ Savant 1.4 has search results but no local route. |
+| SWE-2.1 | Newly considered; FrontierCode lists it in Devin CLI; first release date not established here | Unranked locally; Devin absent. |
+| Grok Build Router / Copilot Fusion | Documented routers, not single-model configurations | Unranked locally; no confirmed route or matching benchmark recipe. |
+| Astra for Law 6.2 / 6.3; healthcare configurations; Daybreak; Mythos; Gemini Fairwind | Specialized or restricted offerings, with separate access requirements | Ignored for general routing. Public base-model listing does not grant trusted access. |
+| Anthropic models | Model news and current pricing still end at Fable/Mythos 5.2 | No new public successor found. Internal "Model 7" reports are not a selectable product. Reassessed Fable/Opus rather than inventing a new version. |
+| DeepSeek / Grok general models | Evaluator catalog retains V4.1 Flash 1017 and Grok 4.7; SpaceXSI notes retire `grok-build-0.1` November 19 | No new general-model routing change found in the checked feeds. A Grok 1.6T training-content disclosure is not sufficient release/CLI evidence. |
+| Mistral Vibe Desktop / Slides, Voxtral, multimodal embeddings, physics models; OpenAI image/live products; Google image/video/world products | Released or announced domain products in vendor feeds | Ignored for this table's general agent selection. Vibe Desktop is not an executable CLI catalog or benchmark recipe. |
+| AA v5.0.2 / native v2.1; MKA, Safety Index, CalendarBench, Robotics-Sim, diarization | Evaluation updates, November–December | Rebuild applicable grids. MKA's visual files and office-work study inform gaps; no automatic transfer to repository plans. Safety, scheduling consistency, robotics, and diarization are distinct tasks. |
 
-The [Anthropic launch][fable52-vendor] adds vendor evidence [V]: FrontierSWE v2 69.9% versus 62.3%, AutomationBench 51.4% versus 42.5%, OSWorld 2.1 89.3% versus 87.2%, and Remote Labor Index 41.3% versus 21.3%. It recommends starting most coding and knowledge tasks with Opus 5.5 and moving to Fable for the most ambitious open-ended technical work. It says Fable `high` matched Opus `max` on FrontierCode 2.0 for roughly half the cost; Cognition's data give $8.40 versus $12.82, about two-thirds.
+Previously considered Kimi K3.1 Pro, Inkling 2 Small, Muse Wonder, Mistral Large 4, Terra 6.1, older GPT/Claude/Gemini/Grok versions, Composer 2.5, GLM/DeepSeek variants, and internal Codex IDs retain their dispositions unless changed above. Their prior IDs and evidence remain in the [historical discovery table](benchmark-history-20261110.md#discovery-decisions). Kimi's later open-weight availability does not create an installed Kimi Code route. Terra is still a candidate, now measured on native AA and office tasks; it does not displace Luna's cost or the stronger coding choices.
 
-Fallbacks are part of the configuration [V]: blocked cybersecurity requests go to Opus 4.8, blocked biology requests to Opus 5, and a few AI research topics to Opus 5. Vals reports a 1.88% fallback rate at `high` [T]. AA's Fable entries include default fallback.
+### Harness inventory
 
-### Relative cost and quota
-
-| Setup | Opus 5.5 versus Fable 5.2 | What it establishes |
+| Executable / product | Observation on 2026-12-13 | Disposition |
 | --- | --- | --- |
-| Standard API, dollars/million input/output [V] | $4/$20 versus $8/$40; cache read $0.20 each; Fable fast mode $16/$80. | Fable tokens cost twice as much; cache reads cost the same. |
-| AA Index v5.0.1 [T] | `max` $10.04 versus $26.54; `high` $3.46 versus $9.08 per task. | Fable costs about 2.6 times as much at equal effort. Fable `high` exceeds Opus `max` for 10% less. |
-| FrontierCode 2.0, Claude Code [T] | `medium` $1.70 versus $3.10; `high` $2.42 versus $8.40; `xhigh` $5.18 versus $17.73; `max` $12.82 versus $55.87. | Fable costs 1.8 to 4.4 times as much at equal effort. At an equal score (Opus `max`, Fable `high`), Fable costs about a third less. |
-| Claude plans, signed in with the subscription [V] | Max, Ultra, and premium seats cap Fable at 50% of the weekly limit and say it draws that limit faster; Pro and standard seats pay usage credits from the start. | No per-task quota ratio is published. Fable's cap can run out well before the weekly limit. |
+| Codex | 0.177.4; `--help`, `exec --help`, and `debug models` read. Thirteen catalog entries, nine visible; new 6.2 Astra/Sol and 6.3 Astra. | Retain. Listing alone does not establish inference access. Hidden `gpt-reserve`, old 5.6 entries, and `codex-auto-review` do not become recommendations. |
+| Claude Code | 2.1.346; exact IDs documented; help aliases `fable`, `opus`, `sonnet`; `--effort low,medium,high,xhigh,max`. | Retain. No non-interactive catalog found. Do not use the CLI version as evidence of account entitlement. |
+| Cursor / `agent` | Both names found; 2026.09.28-64d2043 unchanged; help read. Listing fails with `Authentication required`. Help now documents bracket overrides as well as `--model`. | Retain historical launch form with current catalog/access gap. No login, token change, or bracket-selector experiment. |
+| Herdr TUI / App | `herdr` 0.9.5 and `hc` 0.1.23 found; help read. Current environment identifies App, not TUI. | Discovery only. No terminal, pane, session, or message created. Environment identifiers are not published. |
+| Mistral Vibe | Executable found; both version and help fail because startup opens a log outside the sandbox. Previous known version 2.14.1 is not a current successful version check. | Unranked. No permission escalation or startup workaround. |
+| Antigravity / Gemini, Grok Build, Muse Code, Devin/Fusion, Kimi Code, OpenCode, Copilot, Pi, Qwen Code, ZCode, mini-swe-agent | Tested names absent from PATH; see [inventory](harness.md#executable-inventory). Additional candidate names `deepseek`, `deepseek-harness`, and `mirror` were absent too; product-to-executable mapping remains unverified. | Unranked locally; no installation or launch recipe assumed. Absence from PATH is not proof the product is unavailable elsewhere. |
+| Aider, Goose, Amp, Droid, Codex Security CLI, Mistral Apps CLI, Strands | Tested candidate executable names absent. | No routing default. Domain SDKs and specialized scans do not supply a general model rank. |
 
-Costs use the matching source in the task table, [Anthropic pricing][anthropic-price], and the [Fable plan page][fable-plan], read 2026-11-10. These API benchmark costs are not bills under a plan's included limits. A plan's monthly API credits, spent through an API key, are billed at API prices [V, [credits][claude-credits]].
+## Retrieval and verification limits
 
-### Fable 5.1 history
+Current sources were reread rather than inheriting November's "no result" claims. FrontierCode JSON and AA/Rails embedded data were read directly when web extraction hid chart values. In particular, Rails now has Fable and 6.2 results, and Parallel now has Fable. Current Cursor documentation redirects to SpaceXSI/Grok Build, so the cost section distinguishes legacy and new plans.
 
-Recorded on 2026-10-16 for Fable 5.1 and kept as history: it explains the earlier routing and holds the Endor, Dam Secure, FrontierCode 1.1, and Rails Stage 2 figures. Fable 5.2 replaced Fable 5.1 in recommendations on 2026-11-10. None of these figures transfers to Fable 5.2.
+Some guessed AA comparison URLs and a guessed Ultra article URL returned 404; known model pages and links from the plan page resolved the missing information. Direct HTTP retrieval of old Cursor/OpenAI paths encountered 308 redirects; web retrieval exposed the canonical pages. These failures are not evidence that a model or policy is absent. Cursor's authenticated catalog and Vibe's failed help remain unresolved.
 
-| Task | Published comparison, Opus versus Fable 5.1 | Verdict and limits |
-| --- | --- | --- |
-| Planning | AA Index `max` 58 versus 53; `xhigh` 56 versus 53; `high` 54 versus 51; `medium` 51 versus 49; `low` 42 versus 47 [T, API with default fallback]. | Opus leads reasoning proxies at equal effort from `medium` upward; Fable leads at `low`. No direct repository-plan-quality test was found. Prefer Opus for complex planning [I]; do not claim a measured planning win. |
-| General code | Native AA index `max` 66.0 versus 62.2 [T]; FrontierCode 1.1 Main `medium` 54.64% versus 50.91%, but `low` 47.30% versus 49.82% [T]; AA's Stirrup FrontierCode run, October 12, `max` 52% versus 49% [T]. Rails' September Stage 2 figures (Opus `medium` 33.3% versus Fable 31.7%) were superseded by the October 13 regrade, which did not rerun Fable. | Several setups favor Opus, but FrontierCode reverses at `low`. That 2.52-point gap lacks uncertainty and establishes no reliable winner. AA CLI versions differ and both `max` configurations include fallback. No current Rails comparison exists. These are not all coding tasks. |
-| Secure-code generation | Endor, September 24: adjusted FuncPass 68.7% versus 87.2%; SecPass 33.5% versus 37.4% [T]. | Coding counterexample after excluding memorized solutions: Fable has 33 more functional passes among 179 graded tasks. SecPass differs by only seven tasks and does not alone establish a reliable security winner. 200 tasks/179 graded, one run each, effort unstated, Claude Code 2.1.280 versus 2.1.258. This measures generation, not review. |
-| Security review | Dam Secure, September 24: recall 56.25% versus 62.5%, both `high` [T]. | Weak signal, five extra detections in 80 reviews of only 16 distinct bugs, without uncertainty. Custom isolated API agent, CLI versions N/A. Fable costs $7.31/PR versus Opus $1.92; Sol 6 scores 63.75%/$1.81. No reliable security or general-review winner follows; Fable is an unvalidated candidate. |
-| Research | Parallel, updated October 13: 75.4 versus 73.4; $949 versus $1,762 per 1,000 tasks [T]. | Opus leads this common Search Fast/Extract setup. Exact model effort is unstated; installed CLI search tools differ. |
-| Professional outputs | AA-Briefcase combined Elo `max` 1822 versus 1678; GDPval-AA 1846 versus 1735 [T]. | Opus leads aggregates, but Fable's rubric subscore is slightly higher in AA's September 22 discussion. Analytical/presentation quality is not pure prose quality. |
-| Prose and reformulation | No reproducible direct comparison used. Anthropic's Opus writing improvement is a vendor claim [V]. | Insufficient evidence for a general prose verdict or a measured prose default [I]. |
+The final check covers local links/anchors, reference definitions, table structure, exact listed IDs/efforts, sampled arithmetic against retrieved datasets, privacy, and the diff. No execution claim was added to an example checked only through help. No account-specific preference, plan, project, or access log belongs in these public files.
 
-The [Anthropic Opus launch][opus-vendor], September 22, adds vendor evidence [V]: Terminal-Bench 4.0 66.4% Opus `xhigh` versus 55.8% Fable `max`, and CursorBench 57.8% versus 51.8% under its reported settings. Vendor harness and effort differences prevent treating these as replication of AA's native runs.
-
-Endor counted 51 Opus versus 17 Fable tasks as memorization/cheating. Before those deductions, its pass figures favor Opus; retain the adjusted published figures. This penalty and single-run design are part of the counterexample, not evidence that Fable wins secure coding in general.
-
-### Evidence excluded from ranking
-
-Press and aggregator articles about Fable 5.2 (DataCamp, llm-stats, and others found on 2026-11-10) repeat Anthropic's launch table. Only the launch page itself is cited, as [V]. A [Notebookcheck article][notebookcheck] reports prompt-injection figures from Anthropic's system card, higher when Opus 4.8 answers a blocked request than when Fable does; it measures safety, not task quality.
-
-For Fable 5.1, an evaluator's [Reddit writing post][writing-post] reports ten script tasks, five samples each, and three LLM judges. It also gives conflicting Opus/Fable Elo figures (2631/2324 and 2600/2303), supplies no public rubric/dataset, and says details will be published later. Record it as an unverified report, not a reproducible writing rank. Publication date could not be established from the relative-time page; accessed 2026-10-01.
-
-Sources for the Fable 5.1 history: [AA Opus article, September 22][opus], [AA effort comparison][efforts], [AA native coding board][coding], [FrontierCode revised data][frontier], [AA FrontierCode, October 12][aa-frontier], [Rails Stage 3, October 13][rails-stage3] superseding the [Stage 2 method][rails-method], [Endor, September 24][endor], [Dam Secure, September 24][dam], and [Parallel][parallel]. Live comparisons were read October 1; Parallel, FrontierCode, and Rails were reread October 16. Details of harnesses and revisions stay beside the figures in [table.md](table.md#sources).
-
+[aa-astra-article]: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
+[aa-astra]: https://artificialanalysis.ai/models/gpt-6-3-astra
+[aa-sol62]: https://artificialanalysis.ai/models/gpt-6-2-sol
+[aa-62-article]: https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol
+[aa-pair]: https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2
 [coding]: https://artificialanalysis.ai/agents/coding-agents
-[efforts]: https://artificialanalysis.ai/models/releases/comparisons/claude-opus-5-5-vs-claude-fable-5-1
-[frontier]: https://cognition.com/data/frontiercode-leaderboard/data.json
-[parallel]: https://parallel.ai/leaderboard
-[dam]: https://docs.damsecure.ai/blog/openai-gpt-6-sol-closes-in-on-deepseek-v4-1-flash-security-benchmark/
-[feed]: https://artificialanalysis.ai/articles
-[openai]: https://developers.openai.com/api/docs/changelog
-[argon]: https://artificialanalysis.ai/articles/gemini-4-argon-google-top-three-labs
-[solar]: https://artificialanalysis.ai/articles/korean-ai-lab-upstage-releases-solar-mini-4
-[opus]: https://artificialanalysis.ai/articles/claude-opus-5-5
-[opus-vendor]: https://www.anthropic.com/claude-opus-5-5
-[fable-plan]: https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan
-[rails-method]: https://rubyonrails.org/2026/9/9/agents-on-rails-stage-2
-[endor]: https://www.endorlabs.com/learn/opus-5-5-6x-cheaper-and-2x-faster-than-fable-5-1-but-memorization-keeps-it-off-the-top-spot
-[writing-post]: https://www.reddit.com/r/ClaudeAI/comments/1wr03jc/55_is_insane_it_almost_broke_our_benchmark_i/
-[haiku-aa]: https://artificialanalysis.ai/articles/claude-haiku-5-5
-[haiku-doc]: https://platform.claude.com/docs/en/models/haiku-5-5/overview
-[aa-frontier]: https://artificialanalysis.ai/articles/frontiercode
-[rails-stage3]: https://rubyonrails.org/2026/10/13/agents-on-rails-stage-3
-[dam-blog]: https://docs.damsecure.ai/blog
-[argon-ga]: https://antigravity.google/blog/gemini-4-argon-in-google-antigravity
-[muse-wonder]: https://artificialanalysis.ai/articles/muse-wonder
-[mistral]: https://artificialanalysis.ai/articles/mistral-large-4-france-ai
-[nemotron]: https://artificialanalysis.ai/articles/nemotron-3-5-super-and-bolt
-[cyber]: https://artificialanalysis.ai/articles/trusted-access-models-cyber-index
-[decision]: https://artificialanalysis.ai/articles/artificial-analysis-decision-index
-[claude-credits]: https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans
-[fable52-vendor]: https://www.anthropic.com/claude-fable-and-mythos-5-2
-[fable52-doc]: https://platform.claude.com/docs/en/models/fable-5-2/overview
-[frontier2]: https://cognition.com/frontiercode
 [frontier2-data]: https://cognition.com/data/frontier-code-2.0/data.json
-[aa-pair52]: https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2
-[aa-v5]: https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5
-[vals-fable]: https://www.vals.ai/models/anthropic_claude-fable-5-2
-[aa-terra]: https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier
-[aa-carbon]: https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1
-[aa-kimi]: https://artificialanalysis.ai/articles/kimi-k3-1-pro-launch-benchmarks
-[aa-ember]: https://artificialanalysis.ai/articles/meta-s-muse-ember-is-the-cheapest-model-scoring-36-on-the-intelligence-index
-[aa-inkling]: https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it
-[aa-fusion]: https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost
-[rails-blog]: https://rubyonrails.org/blog
-[notebookcheck]: https://www.notebookcheck.net/Claude-Fable-5-2-fallbacks-make-AI-agents-more-vulnerable.1446771.0.html
-[anthropic-price]: https://platform.claude.com/docs/en/about-claude/pricing
+[rails]: https://rubyonrails.org/ai
+[parallel]: https://parallel.ai/leaderboard
+[vals-astra]: https://www.vals.ai/models/openai_gpt-6.3-astra
+[vals-blog]: https://www.vals.ai/blogs/gpt-6-3-astra-evaluation
+[astra-doc]: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+[sol-doc]: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+[persistent]: https://developers.openai.com/api/docs/guides/persistent-reasoning
+[codex-models]: https://learn.chatgpt.com/docs/models
+[long-work]: https://learn.chatgpt.com/docs/long-running-work
+[codex-price]: https://learn.chatgpt.com/docs/pricing
+[pro-tiers]: https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers
+[astra-safety]: https://deploymentsafety.openai.com/gpt-6-3-astra/agentic-safe-completions
+[openai-data]: https://developers.openai.com/api/docs/guides/your-data
+[personal-data]: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+[fable-doc]: https://platform.claude.com/docs/en/models/fable-5-2/overview
+[fable-plan]: https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan
+[feed]: https://artificialanalysis.ai/articles
+[releases]: https://artificialanalysis.ai/models/releases
+[openai]: https://developers.openai.com/api/docs/changelog
+[anthropic-news]: https://www.anthropic.com/news/models
+[google-news]: https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/
+[mistral-news]: https://docs.mistral.ai/resources/release-notes
+[grok-news]: https://docs.grok.com/developers/release-notes
+
+[plotly-astra]: https://plotly.com/blog/gpt-6-3-astra-plotly-data-analytics-bench/
+[plotly-sol]: https://plotly.com/blog/gpt-6-2-sol-plotly-data-analytics-bench/
