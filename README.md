@@ -1,6 +1,6 @@
 # Camille's skills
 
-Collection of skills installable with the [`skills`](https://skills.sh/) CLI.
+Collection of skills installable with the [`skills`](https://github.com/vercel-labs/skills) CLI.
 
 ## Skills
 
